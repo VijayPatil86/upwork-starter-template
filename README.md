@@ -13,7 +13,14 @@ It ships with one complete example entity, **Order**, showing every layer: datab
 | Database | PostgreSQL, schema managed by Flyway migrations |
 | API docs | springdoc-openapi (Swagger UI) |
 | Tests | JUnit 5, Mockito, MockMvc (`@WebMvcTest`) |
-| Build | Maven |
+| Build | Maven, via the included Maven Wrapper |
+
+## Requirements
+
+- **JDK 21 or newer.** Maven itself is **not** needed: the Maven Wrapper (`mvnw` / `mvnw.cmd`) downloads the right Maven version on first use.
+- **PostgreSQL** (only for running the service; the tests don't need it).
+
+Commands below use `.\mvnw.cmd` (Windows). On macOS/Linux use `./mvnw` instead.
 
 ## Run it locally
 
@@ -34,7 +41,7 @@ $env:DB_PASSWORD = "your-password"
 **3. Start the service:**
 
 ```powershell
-mvn spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
 Flyway creates the tables on first start.
@@ -88,7 +95,7 @@ Every error uses the same JSON shape:
 ## Run the tests
 
 ```powershell
-mvn test
+.\mvnw.cmd test
 ```
 
 Tests need no database: the service is tested with Mockito and the controller with `@WebMvcTest`.

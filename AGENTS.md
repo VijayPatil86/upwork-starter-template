@@ -49,15 +49,17 @@ controller  →  service  →  repository  →  entity
 7. **Controller:** `controller/CustomerController` at `/api/customers`, with `@Tag`, `@Operation` and `@ApiResponses` for Swagger, following `OrderController`.
 8. **Tests:** `CustomerServiceTest` (Mockito, fixed `Clock`) and `CustomerControllerTest` (`@WebMvcTest` + `@MockitoBean`), covering success, validation errors and not-found.
 9. **Docs:** add the endpoints to the API table in `README.md`.
-10. **Check:** `mvn test` must pass.
+10. **Check:** `./mvnw test` must pass.
 
 ## Commands
 
+Always use the Maven Wrapper (`./mvnw` on macOS/Linux, `.\mvnw.cmd` on Windows), so everyone builds with the same Maven version. Requires JDK 21+.
+
 | Task | Command |
 |---|---|
-| Run tests | `mvn test` |
-| Run the service | `mvn spring-boot:run` (needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) |
-| Build a jar | `mvn package` |
+| Run tests | `./mvnw test` |
+| Run the service | `./mvnw spring-boot:run` (needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) |
+| Build a jar | `./mvnw package` |
 | API docs | http://localhost:8091/swagger-ui.html |
 
 ## Do not
