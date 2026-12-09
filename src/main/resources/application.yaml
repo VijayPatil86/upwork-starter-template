@@ -26,7 +26,7 @@ springdoc:
   override-with-generic-response: false
   swagger-ui:
     path: /swagger-ui.html
-    operations-sorter: method
+    operations-sorter: alpha
 
 management:
   endpoints:
