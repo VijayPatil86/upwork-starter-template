@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: springboot-microservice-starter
+
+  # Connection details come from environment variables. Never put real passwords in this file.
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/starter_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations, Hibernate only checks it
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8091}
+
+springdoc:
+  # show only the responses each endpoint documents with @ApiResponses,
+  # instead of adding every GlobalExceptionHandler status to every endpoint
+  override-with-generic-response: false
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,17 @@
+target/
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# local config and secrets: never commit
+.env
+application-local.yaml
+application-local.yml
